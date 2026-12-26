@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lazaret</title>
+<link rel="artifact-thumbnail" href="jeu/couverture.jpg">
+<meta property="og:image" content="jeu/couverture.jpg">
+<meta name="claude:search" content="Lazaret est un jeu de cartes stratégique à deux joueurs, dans une citadelle de pestiférés noyée de brume. On choisit une des cinq classes (Médecins de la peste, Pègre, Fossoyeurs, Lignée, Bûcher), on compose un deck de 30 cartes et on se bat sur cinq colonnes où les cadavres restent sur la table. Dark fantasy réaliste, sombre et adulte. Deckbuilder, duel de cartes, dans la lignée de Hearthstone et Runeterra.">
+<meta name="description" content="Un duel de cartes dans une citadelle de pestiférés. Cinq ordres se disputent la seule chose qui ne manque jamais : les morts.">
+<meta name="theme-color" content="#0a0d0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/webp" href="da/matieres/sceau-embleme.webp">
+<link rel="stylesheet" href="da/tokens.css">
+<link rel="stylesheet" href="da/carte.css">
+<link rel="stylesheet" href="da/finitions.css">
+<link rel="stylesheet" href="da/ui.css">
+<link rel="stylesheet" href="jeu/duel/duel.css">
+<link rel="stylesheet" href="jeu/app.css">
+<link rel="manifest" href="lazaret.webmanifest">
+<link rel="apple-touch-icon" href="jeu/icones/app-180.png">
+<link rel="modulepreload" href="jeu/app.js">
+<link rel="modulepreload" href="jeu/routeur.js">
+<link rel="modulepreload" href="jeu/outils.js">
+<link rel="modulepreload" href="da/icones.js">
+<link rel="modulepreload" href="da/carte.js">
+<link rel="modulepreload" href="da/sons.js">
+<link rel="modulepreload" href="moteur/cartes.js">
+<link rel="modulepreload" href="moteur/cartes/medecins.js">
+<link rel="modulepreload" href="moteur/cartes/pegre.js">
+<link rel="modulepreload" href="moteur/cartes/fossoyeurs.js">
+<link rel="modulepreload" href="moteur/cartes/lignee.js">
+<link rel="modulepreload" href="moteur/cartes/bucher.js">
+<link rel="modulepreload" href="moteur/cartes/neutres.js">
+<link rel="modulepreload" href="moteur/cartes/jetons.js">
+<link rel="modulepreload" href="moteur/cartes/heros.js">
+<link rel="modulepreload" href="moteur/cartes/creatures-campagne.js">
+<link rel="modulepreload" href="moteur/cartes/decks-depart.js">
+<link rel="modulepreload" href="jeu/duel/cartes-ui.js">
+<link rel="modulepreload" href="moteur/moteur.js">
+<link rel="modulepreload" href="moteur/effets.js">
+<link rel="modulepreload" href="moteur/noyau.js">
+<link rel="modulepreload" href="jeu/donnees.js">
+<link rel="modulepreload" href="jeu/etat.js">
+<link rel="modulepreload" href="jeu/sauvegarde.js">
+<link rel="modulepreload" href="jeu/connexion.js">
+<link rel="modulepreload" href="jeu/reseau/index.js">
+<link rel="modulepreload" href="jeu/reseau/supabase.js">
+<link rel="modulepreload" href="jeu/reseau/commun.js">
+<link rel="modulepreload" href="jeu/reseau/artefact.js">
+<link rel="modulepreload" href="jeu/recherche.js">
+<link rel="modulepreload" href="jeu/economie.js">
+<link rel="modulepreload" href="jeu/decks.js">
+<link rel="modulepreload" href="jeu/temps.js">
+<link rel="modulepreload" href="jeu/ecrans/accueil.js">
+<link rel="modulepreload" href="jeu/rangs.js">
+</head>
+<body>
+<div id="app"><main class="ecran attente"><img src="da/matieres/lanterne-allumee.webp" alt=""><p class="titre-3">La herse se lève</p></main></div>
+<noscript><p style="padding:24px;text-align:center">LAZARET a besoin de JavaScript pour s'ouvrir.</p></noscript>
+<script src="reglages.js"></script>
+<script>if ("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
+<script type="module" src="jeu/app.js"></script>
+</body>
+</html>

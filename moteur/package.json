@@ -1,0 +1,1 @@
+{ "name": "lazaret-moteur", "private": true, "type": "module", "main": "tests.js" }

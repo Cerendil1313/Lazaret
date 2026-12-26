@@ -1,0 +1,145 @@
+/* LAZARET, la carte et la stèle. Tout est proportionnel à la largeur (cqw) : donner --l suffit.
+   Règle d'or : la SILHOUETTE DU CADRE dit la puissance, ce que fait LA LUMIÈRE SUR L'IMAGE dit la finition. */
+
+/* ============================================================ base */
+.carte, .stele { position: relative; width: var(--l); container-type: inline-size; color: var(--os); font-family: var(--texte); flex: none;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+.carte { --l: 300px; aspect-ratio: 5 / 7; }
+.carte__fond { position: absolute; inset: 1.8% 2.5%; overflow: hidden; background: var(--b, #131817); box-shadow: var(--pose-ombre); }
+.carte__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.carte__cadre { position: absolute; left: -9%; right: -9%; top: -15%; bottom: -6%; background: center / 100% 100% no-repeat; pointer-events: none; }
+
+/* silhouettes : quatre matières, quatre formes */
+.r-commune > .carte__cadre { background-image: url(matieres/cadre-carte-commune.webp); }
+.r-rare > .carte__cadre { background-image: url(matieres/cadre-carte-rare.webp); }
+.r-epique > .carte__cadre { background-image: url(matieres/cadre-carte-epique.webp); }
+.r-legendaire > .carte__cadre { background-image: url(matieres/cadre-carte-legendaire.webp); }
+.carte--main.r-commune > .carte__cadre, .carte--dos > .carte__cadre { background-image: url(matieres/cadre-main-commune.webp); }
+.carte--main.r-rare > .carte__cadre { background-image: url(matieres/cadre-main-rare.webp); }
+.carte--main.r-epique > .carte__cadre { background-image: url(matieres/cadre-main-epique.webp); }
+.carte--main.r-legendaire > .carte__cadre { background-image: url(matieres/cadre-main-legendaire.webp); }
+.carte.r-rare > .carte__fond { clip-path: polygon(7.5% 0, 92.5% 0, 100% 5.3%, 100% 94.7%, 92.5% 100%, 7.5% 100%, 0 94.7%, 0 5.3%); }
+
+/* la légendaire porte sa propre flamme : une lueur qui respire sur le cierge, jamais sur l'image */
+.r-legendaire > .carte__cadre::after, .r-legendaire > .stele__cadre::after { content: ''; position: absolute; left: 50%; top: 5%; width: 46%; aspect-ratio: 1; translate: -50% -50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 176 84 / .50), rgb(240 140 50 / .16) 45%, transparent); mix-blend-mode: screen; animation: cierge 3.7s ease-in-out infinite; }
+@keyframes cierge { 0%, 100% { opacity: .85; scale: 1; } 23% { opacity: .62; scale: .95; } 31% { opacity: .95; scale: 1.03; } 58% { opacity: .74; scale: .98; } 77% { opacity: 1; scale: 1.05; } }
+
+/* ============================================================ pied : l'image se noie dans la brume de la classe */
+.carte__pied { position: absolute; left: 0; right: 0; bottom: 0; height: 43%; padding: 11.5% 8% 0; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.carte__pied::before, .carte__pied::after { content: ''; position: absolute; inset: 0; z-index: -1; -webkit-mask: url(matieres/brume-bord.webp) center / 100% 100% no-repeat; mask: url(matieres/brume-bord.webp) center / 100% 100% no-repeat; }
+.carte__pied::before { inset: -13% 0 0; background: linear-gradient(var(--m) 30%, transparent 78%); opacity: .85; }
+.carte__pied::after { background: linear-gradient(rgb(0 0 0 / .05) 40%, rgb(0 0 0 / .42)), var(--b) url(matieres/tuile-cuir.webp) center / 62cqw; background-blend-mode: normal, screen; }
+.carte__fond { isolation: isolate; }
+.carte__nom { margin: 0; font: 400 8cqw/1.02 var(--titre); letter-spacing: .005em; color: #f3ead7; text-shadow: 0 .5cqw 1.6cqw rgb(0 0 0 / .9), 0 0 5cqw rgb(0 0 0 / .7); text-wrap: balance; }
+.carte__nom small { display: block; font: italic 400 4.9cqw/1.1 var(--titre); color: color-mix(in srgb, var(--os) 82%, var(--a)); margin-top: .6cqw; }
+.a-epithete .carte__pied { padding-top: 9.5%; } .a-epithete .carte__texte { font-size: 4.3cqw; line-height: 1.24; }
+.carte__nom.est-long { font-size: 6.9cqw; } .carte__nom.est-tres-long { font-size: 5.9cqw; }
+.carte__type { margin: 1.1cqw 0 0; font-size: 3.65cqw; line-height: 1.2; font-weight: 500; color: var(--a); }
+.carte__texte { margin: auto 0; padding: 0 1cqw; font-size: 4.55cqw; line-height: 1.27; font-weight: 440; font-variation-settings: 'opsz' 9; color: var(--os); text-wrap: pretty; }
+.carte__texte.est-dense { font-size: 4.2cqw; line-height: 1.24; }
+.carte__texte b { font-weight: 780; color: #fff6e2; }
+.carte__texte:empty { display: none; }
+.carte__ambiance { margin: 0 0 auto; padding: 0 4cqw; font: italic 400 4.4cqw/1.2 var(--titre); color: color-mix(in srgb, var(--os) 72%, var(--b)); text-wrap: balance; }
+.carte__pied { padding-bottom: 11%; isolation: isolate; }
+
+/* ============================================================ valeurs */
+.carte__cout, .carte__force, .carte__vie { position: absolute; width: 21cqw; aspect-ratio: 1; display: grid; place-items: center; background: center / contain no-repeat; font-variant-numeric: lining-nums; font-feature-settings: 'lnum', 'pnum'; }
+.carte__cout b, .carte__force b, .carte__vie b { font-weight: 840; font-size: 11cqw; line-height: 1; letter-spacing: -.02em; color: var(--os); text-shadow: 0 0 .9cqw #000, 0 .4cqw .9cqw #000, 0 0 2.4cqw #000; font-variation-settings: 'opsz' 30; }
+.carte__cout { left: -4cqw; top: -4cqw; background-image: url(matieres/pastille-cout.webp); }
+.carte__cout b { color: var(--follet); }
+.carte__force { left: -4.4cqw; bottom: -3.4cqw; background-image: url(matieres/pastille-force.webp); }
+.carte__vie { right: -4.4cqw; bottom: -3.4cqw; background-image: url(matieres/pastille-vie.webp); }
+.carte__force b { translate: 0 -4%; } .carte__vie b { translate: 0 9%; }
+.carte__cout b.deux, .carte__force b.deux, .carte__vie b.deux { font-size: 9cqw; letter-spacing: -.05em; }
+b.plus { color: var(--flamme-vive) !important; } b.moins { color: #ff9c86 !important; }
+.carte__ordre { position: absolute; right: -1.6cqw; top: -1.6cqw; width: 14.5cqw; aspect-ratio: 1; display: grid; place-items: center; font-size: 8cqw; color: var(--a); background: url(matieres/pastille-cout.webp) center / contain no-repeat; }
+.carte__ordre .ico { filter: drop-shadow(0 .3cqw .3cqw #000); }
+.carte__genre { position: absolute; left: 50%; bottom: -3cqw; width: 14cqw; aspect-ratio: 1; translate: -50% 0; display: grid; place-items: center; font-size: 8.4cqw; color: var(--os); background: url(matieres/pastille-cout.webp) center / contain no-repeat; }
+/* altération : une étiquette de cuir cousue, la lettre A ou B gravée dessus */
+.carte__alteration { position: absolute; left: 50%; bottom: -1.5cqw; translate: -50% 0; width: 13cqw; height: 11.5cqw; display: grid; place-items: center; font-size: 7.6cqw; color: var(--flamme-vive);
+  background: url(matieres/tuile-cuir.webp) center / 60cqw; box-shadow: inset 0 0 0 .7cqw #0b0908, inset 0 0 0 1cqw rgb(190 150 98 / .55), 0 .8cqw 1.6cqw #000; clip-path: polygon(14% 0, 86% 0, 100% 16%, 100% 84%, 86% 100%, 14% 100%, 0 84%, 0 16%); }
+.t-rituel > .carte__alteration, .t-piege > .carte__alteration { left: auto; right: -1cqw; translate: 0; }
+
+/* ============================================================ taille main : nom et valeurs, le texte vient au toucher */
+.carte--main { --l: 104px; }
+.carte--main .carte__pied { height: 45%; padding: 21% 3% 0; justify-content: flex-start; }
+.carte--main .carte__nom { font: 640 10.6cqw/1.06 var(--texte); font-variation-settings: 'opsz' 8; letter-spacing: -.01em; }
+.carte--main .carte__nom.est-long { font-size: 9.9cqw; } .carte--main .carte__nom.est-tres-long { font-size: 9.2cqw; }
+.carte--main .carte__cout, .carte--main .carte__force, .carte--main .carte__vie { width: 29cqw; }
+.carte--main .carte__cout { left: -5cqw; top: -5cqw; } .carte--main .carte__force { left: -5cqw; bottom: -4.6cqw; } .carte--main .carte__vie { right: -5cqw; bottom: -4.6cqw; }
+.carte--main .carte__cout b, .carte--main .carte__force b, .carte--main .carte__vie b { font-size: 16cqw; } .carte--main b.deux { font-size: 13cqw !important; }
+.carte--main .carte__genre { width: 23cqw; font-size: 14cqw; bottom: -4cqw; } .carte--main .carte__alteration { width: 19cqw; height: 17cqw; font-size: 11.5cqw; }
+
+/* ============================================================ dos */
+.carte--dos > .carte__fond { background: #0b0c0b url(matieres/dos.webp) center / cover; }
+
+/* ============================================================ stèle : une créature sur la table */
+.stele { --l: 68px; aspect-ratio: 5 / 6.77; }
+.stele__fond { position: absolute; inset: 2.4% 3.2%; overflow: hidden; border-radius: 50% 50% 2% 2% / 22% 22% 2% 2%; background: var(--b, #131817); box-shadow: var(--pose-ombre); }
+.stele__fond > .carte__art { inset: auto; left: -9.5%; top: -7%; width: 119%; height: auto; aspect-ratio: 5 / 7; }
+.stele__fond::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 62%, rgb(0 0 0 / .62)); }
+.stele__cadre { position: absolute; left: -11%; right: -11%; top: -15.51%; bottom: -6.65%; background: center / 100% 100% no-repeat; pointer-events: none; }
+.r-commune > .stele__cadre { background-image: url(matieres/cadre-stele-commune.webp); }
+.r-rare > .stele__cadre { background-image: url(matieres/cadre-stele-rare.webp); }
+.r-epique > .stele__cadre { background-image: url(matieres/cadre-stele-epique.webp); }
+.r-legendaire > .stele__cadre { background-image: url(matieres/cadre-stele-legendaire.webp); }
+.stele .carte__force, .stele .carte__vie { width: 39cqw; } .stele .carte__force { left: -8cqw; bottom: -7cqw; } .stele .carte__vie { right: -8cqw; bottom: -7cqw; }
+.stele .carte__force b, .stele .carte__vie b { font-size: 23cqw; } .stele b.deux { font-size: 19cqw !important; }
+.stele__genre { position: absolute; left: 50%; bottom: -7cqw; translate: -50% 0; width: 34cqw; aspect-ratio: 1; display: grid; place-items: center; font-size: 21cqw; color: var(--os); background: url(matieres/pastille-cout.webp) center / contain no-repeat; }
+
+/* à gauche ce qui l'aide, à droite ce qui la ronge */
+.stele__aides, .stele__maux { position: absolute; top: 25%; display: flex; flex-direction: column; gap: 2cqw; } .stele__aides { left: -6cqw; } .stele__maux { right: -6cqw; }
+.pion { position: relative; display: grid; place-items: center; width: 25cqw; height: 25cqw; font-size: 17cqw; font-style: normal; color: var(--os); background: radial-gradient(circle at 35% 28%, #333b38, #0d1110 72%); border-radius: 50%; box-shadow: 0 0 0 1.3cqw #080a09, 0 0 0 2.2cqw rgb(151 161 155 / .55), 0 2cqw 3cqw rgb(0 0 0 / .8); }
+.pion > b { position: absolute; right: -4.5cqw; bottom: -4cqw; min-width: 13cqw; padding: 0 1.6cqw; font: 800 13.5cqw/14cqw var(--texte); text-align: center; color: #fff; background: #0a0d0c; border-radius: 7cqw; }
+.pion[data-pion='peste'] { color: var(--peste); background: radial-gradient(circle at 35% 28%, #3c4a22, #10160a 74%); box-shadow: 0 0 0 1.3cqw #080a09, 0 0 0 2.2cqw rgb(179 197 106 / .8), 0 2cqw 3cqw rgb(0 0 0 / .8); }
+.pion[data-pion='contrat'] { color: #f3c9a0; background: radial-gradient(circle at 35% 28%, #6d1a1a, #1c0808 74%); box-shadow: 0 0 0 1.3cqw #080a09, 0 0 0 2.2cqw rgb(194 58 48 / .8), 0 2cqw 3cqw rgb(0 0 0 / .8); }
+
+/* Brume : ta carte masquée reste lisible pour toi, noyée ; celle d'en face n'est qu'une présence et un coût */
+.stele__voile { position: absolute; inset: -4% -3% 0; background: url(matieres/voile.webp) center / 100% 100%; border-radius: 50% 50% 8% 8% / 22% 22% 8% 8%; display: grid; justify-items: center; align-items: start; padding-top: 13cqw; font-size: 24cqw; color: #eef4f1; }
+.stele__voile > .ico { filter: drop-shadow(0 0 1.4cqw #000) drop-shadow(0 0 3cqw #000); }
+.stele__voile::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; }
+.est-masquee > .stele__fond > .carte__art { filter: grayscale(.45) brightness(.80); }
+.est-masquee > .stele__voile { background-color: transparent; opacity: .92; -webkit-mask: linear-gradient(#000 20%, rgb(0 0 0 / .38) 46%, rgb(0 0 0 / .55) 70%, #000); mask: linear-gradient(#000 20%, rgb(0 0 0 / .38) 46%, rgb(0 0 0 / .55) 70%, #000); }
+.est-voilee > .stele__fond { background: #0b0c0b url(matieres/dos.webp) center / cover; }
+.est-voilee > .stele__cadre { opacity: .35; }
+.est-voilee > .stele__voile { opacity: .8; filter: brightness(.62); }
+.est-voilee > .carte__cout { width: 46cqw; left: 50%; top: 54%; translate: -50% -50%; } .est-voilee > .carte__cout b { font-size: 25cqw; }
+
+/* ============================================================ états */
+.carte::before, .stele::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity var(--d-geste) var(--c-souffle); }
+.carte::before { inset: 1% 1.4%; } .stele::before { inset: 1% 1%; border-radius: 48% 48% 4% 4% / 20% 20% 4% 4%; }
+.est-jouable::before { opacity: 1; box-shadow: 0 0 0 1px rgb(255 213 145 / .75), var(--lueur); }
+.est-saignable::before { opacity: 1; box-shadow: 0 0 0 1px rgb(240 138 118 / .8), 0 0 10px 1px rgb(194 58 48 / .7), 0 0 28px 4px rgb(194 58 48 / .35); }
+.est-injouable .carte__art { filter: brightness(.52) saturate(.55); } .est-injouable .carte__nom { color: var(--etain); }
+.est-injouable > .carte__cout b { color: #ff9c86; }
+.est-choisie { z-index: 2; } .est-choisie::before { opacity: 1; box-shadow: 0 0 0 1.5px var(--flamme-vive), 0 0 16px 3px rgb(240 164 69 / .8), 0 0 44px 10px rgb(240 164 69 / .35); }
+.est-eteinte { filter: brightness(.45) saturate(.5); }
+.est-entravee > .stele__fond > .carte__art { filter: saturate(.35) brightness(.7); }
+/* cible possible : quatre coins qui respirent ; amie en flamme, ennemie en sang */
+.est-ciblable::after, .est-ciblable-ennemi::after { --k: var(--flamme-vive); content: ''; position: absolute; inset: -5px; pointer-events: none; background:
+  linear-gradient(var(--k) 0 0) 0 0 / 13px 2px, linear-gradient(var(--k) 0 0) 0 0 / 2px 13px, linear-gradient(var(--k) 0 0) 100% 0 / 13px 2px, linear-gradient(var(--k) 0 0) 100% 0 / 2px 13px,
+  linear-gradient(var(--k) 0 0) 0 100% / 13px 2px, linear-gradient(var(--k) 0 0) 0 100% / 2px 13px, linear-gradient(var(--k) 0 0) 100% 100% / 13px 2px, linear-gradient(var(--k) 0 0) 100% 100% / 2px 13px; background-repeat: no-repeat; filter: drop-shadow(0 0 4px var(--k)); animation: viser 1.5s var(--c-souffle) infinite alternate; }
+.est-ciblable-ennemi::after { --k: #ff6a55; }
+@keyframes viser { to { inset: -1px; opacity: .7; } }
+/* attaquante désignée : la stèle s'avance et sa lame rougeoie */
+.stele.est-attaque { translate: 0 var(--avance, -9px); transition: translate var(--d-geste) var(--c-pose); } .est-attaque::before { opacity: 1; box-shadow: 0 0 0 1px rgb(255 160 130 / .8), 0 0 12px 2px rgb(194 58 48 / .75); }
+.est-attaque > .carte__force { filter: drop-shadow(0 0 5px #ff6a45); }
+/* présage : ce que donnerait l'Assaut lancé maintenant */
+.stele__presage { position: absolute; left: 50%; top: 46%; translate: -50% -50%; min-width: 40cqw; height: 34cqw; padding: 0 5cqw; display: grid; place-items: center; font: 850 25cqw/1 var(--texte); color: #ffd9cf; background: radial-gradient(closest-side, rgb(60 6 6 / .95), rgb(60 6 6 / .55) 70%, transparent); text-shadow: 0 0 4px #000; }
+.stele__presage.est-fatal { font-size: 34cqw; color: #ffe3da; } .stele__presage .ico { filter: drop-shadow(0 0 3px #000); }
+
+/* ============================================================ fiche : petite carte et texte lisible à côté */
+.fiche { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; width: 100%; text-align: left; padding: 24px 14px 14px 16px; position: relative; background: linear-gradient(90deg, rgb(8 10 9 / .55), var(--b) 45%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--m) 55%, transparent); transition: box-shadow var(--d-geste); }
+.fiche .carte--main { --l: 108px; } .fiche__texte { display: grid; gap: 3px; min-width: 0; } .fiche__nom { font: 400 1.3125rem/1.05 var(--titre); color: #f3ead7; } .fiche__epithete { font: italic 400 1rem/1.1 var(--titre); color: color-mix(in srgb, var(--os) 80%, var(--a)); }
+.fiche__type { font-size: var(--t-11); font-weight: 560; color: var(--a); } .fiche__effet { margin-top: 5px; font-size: .84375rem; line-height: 1.34; color: var(--os); } .fiche__effet b { font-weight: 780; color: #fff6e2; } .fiche__effet i { font: italic 400 1rem/1.2 var(--titre); color: var(--etain); }
+.fiche.est-choisie { box-shadow: inset 0 0 0 2px var(--flamme-vive), 0 0 26px 2px rgb(240 164 69 / .4); }
+
+/* ============================================================ cadavre : plus de cadre, plus de chiffres, au fond de la fosse */
+.cadavre { position: absolute; inset: 9% 9% 7%; overflow: hidden; border-radius: 46% 46% 4% 4% / 19% 19% 4% 4%; container-type: inline-size; box-shadow: inset 0 0 12px 6px #000; }
+.cadavre > .carte__art { inset: auto; left: -9.5%; top: -7%; width: 119%; height: auto; aspect-ratio: 5 / 7; filter: grayscale(.92) brightness(.50) contrast(1.12) sepia(.18); }
+.cadavre::after { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 60% at 50% 104%, rgb(66 8 8 / .85), transparent 70%), linear-gradient(rgb(6 8 7 / .35), rgb(6 8 7 / .15) 40%, rgb(6 5 4 / .75)); }
+.cadavre__marque { position: absolute; z-index: 1; left: 50%; bottom: 7%; translate: -50% 0; font-size: 36cqw; color: #d9ccb0; line-height: 1; filter: drop-shadow(0 1px 1px #000) drop-shadow(0 0 5px #000); }
+.cadavre.est-ciblable > .cadavre__marque { color: var(--flamme-vive); }
+
+@media (prefers-reduced-motion: reduce) { .r-legendaire > .carte__cadre::after, .r-legendaire > .stele__cadre::after, .est-ciblable::after, .est-ciblable-ennemi::after { animation: none; } }

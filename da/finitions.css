@@ -1,0 +1,52 @@
+/* LAZARET, finitions. Version CSS seule : belle, sobre, sans boucle JavaScript. finitions.js pose par-dessus la version WebGL.
+   La finition ne touche jamais à la silhouette du cadre : elle ne change que la lumière sur l'image. --px et --py : visée du doigt, de -1 à 1. */
+.carte__eclat { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.finition-toile { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; }
+.carte, .stele { --px: .25; --py: -.3; }
+
+/* 2. Brillante : le vernis prend la lumière en biais */
+.f-brillante .carte__eclat::before { content: ''; position: absolute; inset: 0; mix-blend-mode: soft-light;
+  background: linear-gradient(112deg, transparent calc(26% + var(--px) * 26%), rgb(226 240 240 / .75) calc(38% + var(--px) * 26%), rgb(255 246 226 / 1) calc(45% + var(--px) * 26%), rgb(226 240 240 / .75) calc(53% + var(--px) * 26%), transparent calc(58% + var(--px) * 26%), rgb(255 246 226 / .8) calc(63% + var(--px) * 26%), transparent calc(67% + var(--px) * 26%)); }
+.f-brillante .carte__eclat::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 max(1px, .6cqw) rgb(214 232 232 / .62), inset 0 0 5cqw rgb(214 232 232 / .30);
+  background: linear-gradient(112deg, transparent calc(34% + var(--px) * 26%), rgb(230 240 236 / .16) calc(44% + var(--px) * 26%), transparent calc(54% + var(--px) * 26%)); }
+
+/* 3. Enluminée : filigrane d'or, une lame de lumière le traverse */
+.f-enluminee .carte__eclat::before { content: ''; position: absolute; inset: 0; background: url(matieres/filigrane.webp) center / 100% 100%; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .7)); }
+.f-enluminee .carte__eclat::after { content: ''; position: absolute; inset: 0; background: linear-gradient(112deg, transparent 42%, rgb(255 233 170 / .95) 50%, transparent 58%) no-repeat; background-size: 300% 100%; background-position: 130% 0; mix-blend-mode: screen;
+  -webkit-mask: url(matieres/filigrane.webp) center / 100% 100%; mask: url(matieres/filigrane.webp) center / 100% 100%; }
+.carte--complete.f-enluminee .carte__eclat::after, .f-enluminee:hover .carte__eclat::after { animation: eclat 6.4s linear infinite; }
+@keyframes eclat { 0% { background-position: 130% 0; } 34%, 100% { background-position: -30% 0; } }
+/* quand finitions.js a pris la main, le CSS se retire */
+.est-vive .carte__eclat::before, .est-vive .carte__eclat::after { display: none; }
+/* l'or continue sous le texte, dans les angles bas */
+.f-enluminee.carte--complete .carte__pied { background: url(matieres/filigrane.webp) 0 100% / 100% 233%; }
+.f-enluminee .carte__nom { color: #f7dfae; }
+
+/* 4. Vivante : la brume dérive, la flamme vacille */
+.f-vivante .carte__art { scale: 1.05; translate: calc(var(--px) * -1.2%) calc(var(--py) * -1%); }
+.f-vivante .carte__eclat::before { content: ''; position: absolute; inset: 24% -100% 0; background: url(matieres/brume-1.webp) 0 0 / 50% 100%; opacity: .26; -webkit-mask: linear-gradient(transparent, #000 45%, #000 70%, transparent); mask: linear-gradient(transparent, #000 45%, #000 70%, transparent); animation: derive 46s linear infinite; }
+@keyframes derive { to { transform: translateX(33.333%); } }
+.f-vivante .carte__eclat::after { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 40% at 72% 74%, rgb(255 168 74 / .34), transparent); mix-blend-mode: soft-light; animation: cierge 3.1s ease-in-out infinite; }
+.carte--main.f-vivante .carte__eclat::before, .stele.f-vivante .carte__eclat::before { animation-duration: 70s; }
+
+/* 5. Maudite : lune de sang, veines, et le cadre saigne (même silhouette, la rareté se lit toujours) */
+.f-maudite > .carte__cadre { filter: brightness(.62) saturate(.55) sepia(.25) hue-rotate(-18deg); } .f-maudite > .stele__cadre { filter: brightness(.66) saturate(.7); }
+.f-maudite .carte__eclat::before { content: ''; position: absolute; inset: 0; background: url(matieres/veines-css.webp) center / 100% 100%; animation: battre 1.45s infinite; }
+.f-maudite .carte__eclat::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 14cqw 3cqw rgb(28 2 3 / .9); }
+@keyframes battre { 0%, 60%, 100% { opacity: .80; } 8% { opacity: 1; } 18% { opacity: .82; } 30% { opacity: .96; } }
+.carte.f-maudite::after { content: ''; position: absolute; left: -9%; right: -9%; top: -15%; bottom: -6%; pointer-events: none; background: url(matieres/sang-carte.webp) center / 100% 100%; }
+.carte--main.f-maudite::after { background-image: url(matieres/sang-main.webp); }
+.stele.f-maudite > .stele__cadre::before { content: ''; position: absolute; inset: 0; background: url(matieres/sang-stele.webp) center / 100% 100%; filter: brightness(1.9) saturate(1.3); }
+.f-maudite { --b: #160506; --m: #5a1014; }
+.f-maudite .carte__nom { color: #f6cdbf; }
+.f-maudite .carte__cout, .f-maudite .carte__force, .f-maudite .carte__vie, .f-maudite .carte__ordre, .f-maudite .carte__genre, .f-maudite .carte__alteration { z-index: 1; }
+
+/* en petit, un liseré d'argent suffit à dire « brillante » */
+.carte--main.f-brillante .carte__eclat::after, .stele.f-brillante .carte__eclat::after { box-shadow: inset 0 0 0 1.5cqw rgb(222 238 238 / .80), inset 0 0 7cqw rgb(222 238 238 / .40); border-radius: inherit; }
+.stele .carte__eclat { border-radius: inherit; }
+/* sur la table, les finitions restent discrètes : une info de goût, pas de jeu */
+.stele.f-brillante .carte__eclat::before { opacity: .75; }
+.stele.f-enluminee .carte__eclat::before { background-size: 118% 130%; opacity: .95; }
+
+@media (prefers-reduced-motion: reduce) { .carte__eclat::before, .carte__eclat::after { animation: none !important; } }
+.sans-anim .carte__eclat::before, .sans-anim .carte__eclat::after { animation: none !important; }

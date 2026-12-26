@@ -1,0 +1,65 @@
+/* LAZARET, jetons de la direction artistique.
+   Idée directrice : une seule flamme éclaire le Lazaret. La lumière dit où regarder.
+   Tout le reste du kit (carte.css, ui.css, finitions.css) ne lit que ces variables. */
+
+@font-face { font-family: 'Fell'; src: url('fonts/im-fell-dw-pica-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Fell'; src: url('fonts/im-fell-dw-pica-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Piazzolla'; src: url('fonts/piazzolla-latin-variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+:root {
+  /* ---------- couleurs : six matières ---------- */
+  --nuit: #0a0d0c;          /* fond de tout, noir verdi */
+  --pierre: #161c1a;        /* surface */
+  --pierre-haute: #222a27;  /* surface posée dessus */
+  --joint: #3a4440;         /* filets, bords discrets */
+  --etain: #97a19b;         /* texte secondaire, icônes au repos */
+  --os: #e8dec8;            /* texte principal, chiffres */
+  --flamme: #f0a445;        /* CE QUE TU PEUX FAIRE maintenant, et rien d'autre */
+  --flamme-vive: #ffd591;
+  --cire: #7d1517;          /* Assaut, actes irréversibles (aplat) */
+  --sang: #c23a30;          /* dégâts, vie basse (icône, filet) */
+  --sang-clair: #f08a76;    /* le même, en texte sur fond sombre */
+  --follet: #cfe3e0;        /* mana : feu follet, blanc froid */
+  --peste: #b3c56a;         /* Peste, et rien d'autre */
+
+  /* ---------- la brume dit la classe : fond du texte de carte, brume, accent ---------- */
+  --b-medecins: #0f1812;    --m-medecins: #56695a;    --a-medecins: #a9c078;
+  --b-pegre: #10151a;       --m-pegre: #515d67;       --a-pegre: #cdb163;
+  --b-fossoyeurs: #171310;  --m-fossoyeurs: #64727d;  --a-fossoyeurs: #d8ccb2;
+  --b-lignee: #190b0e;      --m-lignee: #6b2430;      --a-lignee: #d0d3d8;
+  --b-bucher: #17100c;      --m-bucher: #6d5445;      --a-bucher: #f08a4b;
+  --b-neutre: #131817;      --m-neutre: #6b7572;      --a-neutre: #a9b3ae;
+
+  /* ---------- écriture ---------- */
+  --titre: 'Fell', 'Iowan Old Style', Georgia, serif;        /* noms, titres, grands mots, ambiance en italique */
+  --texte: 'Piazzolla', Georgia, 'Times New Roman', serif;   /* règles, chiffres, boutons courts */
+  --t-11: .6875rem; --t-12: .78125rem; --t-14: .875rem; --t-16: 1rem; --t-19: 1.1875rem; --t-24: 1.5rem; --t-32: 2rem; --t-44: 2.75rem; --t-64: 4rem;
+
+  /* ---------- espaces ---------- */
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-6: 24px; --e-8: 32px;
+  --touche: 44px;           /* plus petite zone à toucher */
+
+  /* ---------- lumière et matière ---------- */
+  --lueur: 0 0 10px 1px rgb(240 164 69 / .55), 0 0 28px 4px rgb(240 164 69 / .28);
+  --pose-ombre: 0 2px 3px rgb(0 0 0 / .55), 0 10px 18px rgb(0 0 0 / .5);
+  --leve-ombre: 0 6px 8px rgb(0 0 0 / .5), 0 26px 40px rgb(0 0 0 / .6);
+  --taille: 0 1px 0 rgb(255 255 255 / .10), 0 -1px 1px rgb(0 0 0 / .85);   /* texte gravé */
+
+  /* ---------- mouvement ---------- */
+  --d-doigt: 110ms;  --d-geste: 220ms;  --d-pose: 380ms;  --d-brume: 1400ms;  --d-lanterne: 900ms;
+  --c-pose: cubic-bezier(.16, .84, .30, 1);     /* arrive et se tait */
+  --c-chute: cubic-bezier(.55, .04, .90, .50);  /* tombe, de plus en plus vite */
+  --c-souffle: cubic-bezier(.45, .05, .30, 1);  /* brume, lumière */
+
+  /* ---------- profondeur ---------- */
+  --z-plateau: 1; --z-brume: 10; --z-heros: 20; --z-main: 30; --z-fx: 40; --z-zoom: 50; --z-panneau: 60; --z-alerte: 70;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+.ico { width: 1em; height: 1em; display: inline-block; vertical-align: -.14em; flex: none; }
+.medecins { --b: var(--b-medecins); --m: var(--m-medecins); --a: var(--a-medecins); }
+.pegre { --b: var(--b-pegre); --m: var(--m-pegre); --a: var(--a-pegre); }
+.fossoyeurs { --b: var(--b-fossoyeurs); --m: var(--m-fossoyeurs); --a: var(--a-fossoyeurs); }
+.lignee { --b: var(--b-lignee); --m: var(--m-lignee); --a: var(--a-lignee); }
+.bucher { --b: var(--b-bucher); --m: var(--m-bucher); --a: var(--a-bucher); }
+.neutre { --b: var(--b-neutre); --m: var(--m-neutre); --a: var(--a-neutre); }
